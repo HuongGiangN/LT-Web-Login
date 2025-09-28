@@ -7,16 +7,14 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class DBConnection {
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/ltweb";
-    private static final String USER_NAME = "root";
-    private static final String PASSWORD = "1234";
+    private static final String DB_URL = "jdbc:sqlserver://LAPTOP-J331KMC1:1433;databaseName=ltweb;integratedSecurity=true;";
     private static Connection con;
 
     public static Connection getConnection() throws ClassNotFoundException {
-    	con = null;
+        con = null;
         try {
-        	DriverManager.registerDriver(new com.mysql.cj.jdbc.Driver());
-            con = DriverManager.getConnection(DB_URL, USER_NAME, PASSWORD);
+            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+            con = DriverManager.getConnection(DB_URL);
         } catch (SQLException e) {
             Logger.getLogger(DBConnection.class.getName()).log(Level.SEVERE, null, e);
         }
@@ -29,7 +27,7 @@ public class DBConnection {
             if (c == null) {
                 System.out.println("Something wrong");
             } else {
-                System.out.println("OK");
+                System.out.println("OK - Connected to SQL Server");
             }
         } catch (Exception e) {
             e.printStackTrace();
